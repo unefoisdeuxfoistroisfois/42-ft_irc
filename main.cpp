@@ -3,10 +3,11 @@
 int	main(int argc, char **argv){
 
 	try{
-		int port = ftPars(argc, argv);
-		std::cout << "The port is good : " << port << std::endl;
+		Config config = ftPars(argc, argv);
+		std::cout << "The port is good : " << config.port << std::endl;
+		std::cout << "The password is : " << config.password << std::endl;
 
-	} catch(const std::exception& e){
+	} catch(const std::exception& e) {
 		std::cerr << e.what() << std::endl;
 		std::exit(EXIT_FAILURE);
 	}
