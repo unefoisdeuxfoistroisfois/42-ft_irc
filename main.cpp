@@ -1,8 +1,15 @@
 #include "ft_irc.hpp"
 
-int	main(int, char **){
+int	main(int argc, char **argv){
 
-	std::cout << "Welcome in ft_irc" << std::endl;
+	try{
+		int port = ftPars(argc, argv);
+		std::cout << "The port is good : " << port << std::endl;
+
+	} catch(const std::exception& e){
+		std::cerr << e.what() << std::endl;
+		std::exit(EXIT_FAILURE);
+	}
 
 	return (0);
 }
