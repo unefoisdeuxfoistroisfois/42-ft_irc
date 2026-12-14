@@ -1,4 +1,4 @@
-#include "ft_irc.hpp"
+#include "Config.hpp"
 
 std::string ftPassword(const char *argv){
 	std::string password = argv;
