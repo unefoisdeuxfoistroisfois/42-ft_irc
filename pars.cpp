@@ -1,7 +1,23 @@
 #include "ft_irc.hpp"
 
-int ftPort(const char *argv){
+std::string ftPassword(const char *argv){
+	std::string password = argv;
 
+	if (password.empty()){
+		throw (std::invalid_argument("Empty password args"));
+	}
+
+	for (std::size_t i = 0; i < password.size(); i++){
+		if (std::isspace(static_cast<unsigned char>(password[i]))
+			|| (std::iscntrl(static_cast<unsigned char>(password[i])))){
+			throw (std::invalid_argument("Password must not contain any spaces"));
+		}
+	}
+
+	return (password);
+}
+
+int ftPort(const char *argv){
 	// cast en stdstring pour avec acces au fonction
 	std::string port = argv;
 
@@ -9,8 +25,8 @@ int ftPort(const char *argv){
 		throw (std::invalid_argument("Empty port args"));
 	}
 
-	for (size_t i = 0; i < port.size(); i++){
-		if (!isdigit(static_cast<unsigned char>(port[i]))){
+	for (std::size_t i = 0; i < port.size(); i++){
+		if (!std::isdigit(static_cast<unsigned char>(port[i]))){
 			throw (std::invalid_argument("Port must contain only digits"));
 		}	
 	}
@@ -26,13 +42,15 @@ int ftPort(const char *argv){
 	return (value);
 }
 
-int ftPars(int argc, char **argv){
+Config ftPars(int argc, char **argv){
 
 	if (argc != 3){
 		throw (std::invalid_argument("Usage : ./ircserv <port> <password>"));
 	}
+	Config config;
 
-	int resPort = ftPort(argv[1]);
-	return (resPort);
+	config.port = ftPort(argv[1]);
+	config.password = ftPassword(argv[2]);
 
+	return (config);
 }
