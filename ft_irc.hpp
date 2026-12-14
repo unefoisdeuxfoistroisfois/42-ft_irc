@@ -7,6 +7,11 @@
 #include <cctype> // is digit
 //#include <cstlib> // std::strtlo
 
-int ftPars(int argc, char **argv);
+struct Config{
+	int port;
+	std::string password;
+};
+
+Config ftPars(int argc, char **argv);
 
 #endif
