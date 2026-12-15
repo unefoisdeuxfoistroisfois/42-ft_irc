@@ -1,11 +1,20 @@
 #ifndef SERVER_HPP
 #define SERVER_HPP
 #include "Config.hpp"
+#include <sys/socket.h>
+#include <sys/types.h>
+#include <unistd.h>
+#include <netinet/in.h> //IPPROTO_TCP
 
 class Server{
 	private : 
 		Config _config;
-	 	int	_socket;
+	 	int	_serverSocket;
+		struct sockaddr_in _address;
+
+		void ftCreateSocket();
+		void ftSetSocket();
+		void ftBindSocket();
 
 	public : 
 		Server(const Config &config);
