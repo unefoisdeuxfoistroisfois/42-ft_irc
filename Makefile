@@ -3,8 +3,8 @@
 
 NAME = ircserv
 CPP = c++
-CPPFLAGS = -Wall -Wextra -Werror -std=c++98 -I./includes
-SRC = main.cpp pars.cpp
+CPPFLAGS = -Wall -Wextra -Werror -std=c++98 -I./include
+SRC = src/main.cpp src/pars.cpp src/Server.cpp
 OBJ = $(SRC:.cpp=.o)
 RM = rm -rf
 
