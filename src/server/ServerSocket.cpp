@@ -39,3 +39,17 @@ void Server::ftBindSocket(){
 
 	std::cout << "Socket bound to port " << this->_config.port << std::endl;
 }
+
+/**
+ * appel d'un system pour rendre notre socket passive a fin qu'il puisse recevoir des connexions entrant.
+ * SOMAXCONN Limite le nombre de connextion en attente d'etre accepté celon l'os utlisé 
+ */
+void Server::ftListenSocket(){
+
+	int resListen = listen(this->_serverSocket, SOMAXCONN);
+	if (resListen == -1){
+		throw(std::runtime_error("Listen failed"));
+	}
+
+	std::cout << "Sever listen on port " << this->_config.port << std::endl;
+}

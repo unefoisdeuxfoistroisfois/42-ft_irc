@@ -10,6 +10,7 @@ Server::Server(const Config &config){
 		ftCreateSocket();
 		ftSetSocket();
 		ftBindSocket();
+		ftListenSocket();
 	} catch(const std::exception& e) {
 		if (this->_serverSocket != -1){
 			close(this->_serverSocket);

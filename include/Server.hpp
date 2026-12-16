@@ -15,6 +15,7 @@ class Server{
 		void ftCreateSocket();
 		void ftSetSocket();
 		void ftBindSocket();
+		void ftListenSocket();
 
 	public : 
 		Server(const Config &config);
