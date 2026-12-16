@@ -2,7 +2,7 @@
 #define SERVER_HPP
 #include "Config.hpp"
 #include <sys/socket.h>
-#include <sys/types.h>
+#include <sys/types.h> // listen
 #include <unistd.h>
 #include <netinet/in.h> //IPPROTO_TCP
 

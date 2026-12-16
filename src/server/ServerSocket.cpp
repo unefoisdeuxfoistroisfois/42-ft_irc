@@ -1,22 +1,4 @@
-#include "Config.hpp"
 #include "Server.hpp"
-
-Server::Server(const Config &config){
-	this->_config = config;
-	this->_serverSocket = -1;
-	this->_address = sockaddr_in();
-
-	try {
-		ftCreateSocket();
-		ftSetSocket();
-		ftBindSocket();
-	} catch(const std::exception& e) {
-		if (this->_serverSocket != -1){
-			close(this->_serverSocket);
-		}
-		throw;
-	}
-}
 
 void Server::ftCreateSocket(){
 	//socket(AF_INET, SOCK_STREAM, 0);
@@ -27,6 +9,7 @@ void Server::ftCreateSocket(){
 	}
 	std::cout << "Socket created, fd: " << this->_serverSocket << std::endl;
 }
+
 void Server::ftSetSocket(){
 	int opt = 1;
 
@@ -55,10 +38,4 @@ void Server::ftBindSocket(){
 	}
 
 	std::cout << "Socket bound to port " << this->_config.port << std::endl;
-}
-
-Server::~Server(){
-	if (this->_serverSocket != -1){
-		close(this->_serverSocket);
-	}
 }

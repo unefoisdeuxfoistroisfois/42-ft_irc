@@ -4,7 +4,10 @@
 NAME = ircserv
 CPP = c++
 CPPFLAGS = -Wall -Wextra -Werror -std=c++98 -I./include
-SRC = src/main.cpp src/pars.cpp src/Server.cpp
+SRC = src/main.cpp\
+			src/pars.cpp\
+			src/server/Server.cpp\
+			src/server/ServerSocket.cpp
 OBJ = $(SRC:.cpp=.o)
 RM = rm -rf
 
