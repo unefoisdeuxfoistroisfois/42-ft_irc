@@ -7,7 +7,8 @@ CPPFLAGS = -Wall -Wextra -Werror -std=c++98 -I./include
 SRC = src/main.cpp\
 			src/pars.cpp\
 			src/server/Server.cpp\
-			src/server/ServerSocket.cpp
+			src/server/ServerSocket.cpp\
+			src/server/ServerPoll.cpp
 OBJ = $(SRC:.cpp=.o)
 RM = rm -rf
 
