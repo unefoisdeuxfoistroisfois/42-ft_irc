@@ -5,6 +5,7 @@
 #include <sys/types.h> // listen
 #include <unistd.h>
 #include <netinet/in.h> //IPPROTO_TCP
+#include <fcntl.h> //IPPROTO_TCP
 
 class Server{
 	private : 
@@ -16,6 +17,7 @@ class Server{
 		void ftSetSocket();
 		void ftBindSocket();
 		void ftListenSocket();
+		void ftSetNonBlock(int fd);
 
 	public : 
 		Server(const Config &config);

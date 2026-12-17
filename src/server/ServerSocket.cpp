@@ -53,3 +53,20 @@ void Server::ftListenSocket(){
 
 	std::cout << "Sever listen on port " << this->_config.port << std::endl;
 }
+
+/**
+ * Le but de la focntione sera de rendre le socket pas bloquant comme sa le client pourra lui envoyer
+ * F_GETFL = File GET FLags
+ * F_SETFL = File SET FLAGS
+ * O_NONBLOCK = mode non bloquant
+ */
+void Server::ftSetNonBlock(int fd){
+	//int flags = fcntl(fd, F_GETFL);
+	//if (flags != -1){
+	// fcntl(fd, F_SETFL, O_NONBLOCK);
+
+	int resFlags = fcntl(fd, F_SETFL, O_NONBLOCK);
+	if (resFlags == -1){
+		throw (std::runtime_error("fcntl failed"));
+	}
+}

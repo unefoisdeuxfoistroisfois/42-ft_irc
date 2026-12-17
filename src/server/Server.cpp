@@ -8,6 +8,7 @@ Server::Server(const Config &config){
 
 	try {
 		ftCreateSocket();
+		ftSetNonBlock(this->_serverSocket);
 		ftSetSocket();
 		ftBindSocket();
 		ftListenSocket();
@@ -22,5 +23,6 @@ Server::Server(const Config &config){
 Server::~Server(){
 	if (this->_serverSocket != -1){
 		close(this->_serverSocket);
+		std::cout << "Socket closed" << std::endl;
 	}
 }
