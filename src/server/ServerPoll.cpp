@@ -22,14 +22,38 @@ void Server::run(){
 	 * 1000 attend max 1 seconde
 	 * 5000 attend max 5 seconde
 	 * pas oublier que poll attend pour tout le monde mais notre socket bloqué elle bloque qeu un client en particulier
+	 * J'ai pu tester la conenxion avec NetCat qui sera par ensuite détecté par le serveur
 	 */
 	int casseToi = 1;
 	while (casseToi == 1){
 		int resPoll = poll(&this->_vectPollFd[0], this->_vectPollFd.size(), -1);
+
 		if (resPoll == -1){
 			throw(std::runtime_error("Poll failed"));
 		} else if (resPoll > 0){
-			std::cout << "Event detected" << std::endl;
+			/**
+			 * L'ia ma conseiller de rajoouté sa mais d'autre étudiant donc jsp
+			 * mais c'est intéressant car c'est juste les cas d'erreur masi POLLIN c'est moi qui a fait
+			 */
+			// POLLERR : une erreur est survenue sur la socket pendant sa surveillance.
+			if ((this->_vectPollFd[0].revents & POLLERR) == POLLERR){
+				throw (std::runtime_error("Server socket error"));
+			}
+			// POLLHUP : le système signale une rupture de communication sur la socket.
+			if ((this->_vectPollFd[0].revents & POLLHUP) == POLLHUP){
+				throw (std::runtime_error("Server socket hang up"));
+			}
+			
+			// POLLNVAL : le descripteur surveillé est invalide.
+			if ((this->_vectPollFd[0].revents & POLLNVAL) == POLLNVAL){
+				throw (std::runtime_error("Invalid file descriptor"));
+			}
+
+			// Isole le bit de POLLIN et vérifie s'il est activé dans revents, & sa vaut && et sa doit etre egale a POLLIN
+			// et vérifie si une connexion est en attente
+			if((this->_vectPollFd[0].revents & POLLIN) == POLLIN){ //& utliser poru les bit afin de comparer les bits. REVENT & POLLIN
+				std::cout << "New connextion detected" << std::endl;
+			}
 			casseToi = 0;
 		}
 	}
